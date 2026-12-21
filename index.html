@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 590px = largura da folha (156mm): celular e tablet encaixam a folha inteira na tela, como um PDF -->
+  <meta name="viewport" content="width=590">
   <title>Cardápio Maresia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,8 @@
     body {
       margin: 0;
       background: #777;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -45,6 +48,17 @@
       padding: 0 1.2mm;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    /* Celular e tablet: sem moldura em volta, a folha ocupa a largura toda */
+    @media screen and (max-width: 665px) {
+      [data-folhas] {
+        padding: 0 !important;
+      }
+
+      [data-rotulo] {
+        padding: 2mm 3mm 0;
+      }
     }
 
     @media print {
